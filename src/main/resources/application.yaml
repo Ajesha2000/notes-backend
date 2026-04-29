@@ -1,0 +1,36 @@
+server:
+  port: 12345
+
+spring:
+  application:
+    name: notes-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/TEST
+    username: postgres
+    password: 12345
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Временно, чтобы создать таблицы
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  file:
+    path: ./logs
+    name: ./logs/notes-backend.log
+  level:
+    root: WARN
+    org.springframework.web: WARN
+    org.hibernate: WARN
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
