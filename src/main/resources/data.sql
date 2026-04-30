@@ -1,10 +1,3 @@
-DELETE FROM note_tags;
-DELETE FROM notes;
-DELETE FROM tags;
-
-ALTER SEQUENCE notes_id_seq RESTART WITH 1;
-ALTER SEQUENCE tags_id_seq RESTART WITH 1;
-
 -- Tags
 INSERT INTO tags (name) VALUES ('работа') ON CONFLICT (name) DO NOTHING;
 INSERT INTO tags (name) VALUES ('личное') ON CONFLICT (name) DO NOTHING;
